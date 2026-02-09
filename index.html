@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background:url("asas.png") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    transition:0.8s;
+    padding:20px;
+}
+
+/* ===== MODAL ===== */
+.modal{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    width:100%;
+    max-width:400px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    position:relative;
+    z-index:2;
+}
+
+.modal img{
+    width:100%;
+    max-width:250px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:12px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:23px;
+    cursor:pointer;
+    margin:8px;
+    transition:0.3s;
+}
+
+.modal button{
+    width:45%;
+}
+
+#yesBtn{
+    background:#930629;
+    color:white;
+}
+
+#noBtn{
+    background:#ccc;
+}
+
+/* ===== SECCIÓN FINAL ===== */
+.contenedorFinal{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+    padding:40px;
+    color:white;
+    flex-wrap:wrap;
+    text-align:center;
+}
+
+.contenedorFinal img{
+    width:100%;
+    max-width:350px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.textoFinal{
+    max-width:500px;
+    font-size:20px;
+    font-weight:bold;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.8);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+
+    .modal{
+        padding:20px;
+    }
+
+    .modal h1{
+        font-size:18px;
+    }
+
+    .modal h2{
+        font-size:16px;
+    }
+
+    .modal button{
+        width:100%;
+        font-size:16px;
+    }
+
+    .contenedorFinal{
+        padding:20px;
+    }
+
+    .textoFinal{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MODAL -->
+<div class="modal">
+    <h1>LUCHO, AMOR ✨</h1>
+    <img id="imagenPrincipal" src="SIM.gif">
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+    <button id="yesBtn" onclick="aceptar()">Sí 💕</button>
+    <button id="noBtn" onclick="rechazar()">No 😢</button>
+</div>
+
+<!-- MÚSICA -->
+<audio id="musica" src="lacumbia.mp3" loop></audio>
+<audio id="sonido2" src="sonido2.mp3" loop></audio>
+
+<script>
+let sonido2 = document.getElementById("sonido2");
+let musica = document.getElementById("musica");
+const modal = document.querySelector(".modal");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+// ===== REPRODUCIR SONIDO AL INTERACTUAR =====
+function iniciarSonido2() {
+    sonido2.play().catch(e => console.log("Autoplay bloqueado"));
+}
+
+yesBtn.addEventListener("mouseenter", iniciarSonido2, {once:true});
+noBtn.addEventListener("mouseenter", iniciarSonido2, {once:true});
+
+// ===== RECHAZAR =====
+let contador = 0;
+const imagenesTristes = ["Sad Dog GIF.gif","r.gif","JJ.gif"];
+
+function rechazar(){
+    contador++;
+
+    let imagen = document.getElementById("imagenPrincipal");
+
+    yesBtn.style.fontSize = (16 + contador*5) + "px";
+    yesBtn.style.padding = (12 + contador*3) + "px 25px";
+
+    noBtn.style.fontSize = (16 - contador*2) + "px";
+
+    if(contador == 1) noBtn.innerText = "¿Estás seguro? 🥺";
+    else if(contador == 2) noBtn.innerText = "Piensa bien 😔";
+    else if(contador == 3) noBtn.innerText = "Mi corazoncito 💔";
+
+    if(contador <= 3){
+        imagen.src = imagenesTristes[contador-1];
+    }
+
+    if(contador >= 4){
+        noBtn.style.display = "none";
+    }
+}
+
+// ===== ACEPTAR =====
+function aceptar(){
+
+    sonido2.pause();
+    sonido2.currentTime = 0;
+
+    modal.style.display = "none";
+    document.body.style.background = "url('descarga.gif') center/cover no-repeat";
+
+    musica.play().catch(e => console.log("Autoplay bloqueado"));
+
+    const contenedor = document.createElement("div");
+    contenedor.classList.add("contenedorFinal");
+
+    const img = document.createElement("img");
+    img.src = "gifta.gif";
+
+    const texto = document.createElement("div");
+    texto.classList.add("textoFinal");
+    texto.innerHTML = `
+        ✨ Eres mi amor bonito de toda la vida ✨ 
+        <h4 style="margin-top:20px;">
+        Ese día no será el único que me verás sonreír por ti,
+        porque cada momento a tu lado es especial.<br><br>
+        Gracias por existir, por hacerme reír,
+        por ser mi compañero de aventuras
+        y por llenar mis días de luz.<br><br>
+        No es solo San Valentín…
+        eres mi elección todos los días. 
+        </h4>   
+        <h2 style="margin-top:20px;">TE AMO </h2>
+    `;
+
+    contenedor.appendChild(img);
+    contenedor.appendChild(texto);
+    document.body.appendChild(contenedor);
+}
+</script>
+
+</body>
+</html>
